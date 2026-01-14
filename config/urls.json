@@ -1,0 +1,30 @@
+{
+  "2019": {
+    "batters": "https://npb.jp/bis/eng/2019/stats/bat_c.html",
+    "pitchers": "https://npb.jp/bis/eng/2019/stats/pit_c.html"
+  },
+  "2020": {
+    "batters": "https://npb.jp/bis/eng/2020/stats/bat_p.html",
+    "pitchers": "https://npb.jp/bis/eng/2020/stats/pit_p.html"
+  },
+  "2021": {
+    "batters": "https://npb.jp/bis/2021/stats/bat_league.html",
+    "pitchers": "https://npb.jp/bis/2021/stats/pit_league.html"
+  },
+  "2022": {
+    "batters": "https://npb.jp/bis/2022/stats/bat_league.html",
+    "pitchers": "https://npb.jp/bis/2022/stats/pit_league.html"
+  },
+  "2023": {
+    "batters": "https://npb.jp/bis/2023/stats/bat_league.html",
+    "pitchers": "https://npb.jp/bis/2023/stats/pit_league.html"
+  },
+  "2024": {
+    "batters": "https://npb.jp/bis/2024/stats/bat_league.html",
+    "pitchers": "https://npb.jp/bis/2024/stats/pit_league.html"
+  },
+  "2025": {
+    "batters": "https://npb.jp/bis/2025/stats/bat_league.html",
+    "pitchers": "https://npb.jp/bis/2025/stats/pit_league.html"
+  }
+}

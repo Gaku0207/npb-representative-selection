@@ -1,0 +1,272 @@
+<!-- <!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>代表メンバー</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            margin: 20px;
+        }
+        h1, h2, h3 {
+            margin-top: 24px;
+        }
+        table {
+            border-collapse: collapse;
+            margin-top: 8px;
+            margin-bottom: 24px;
+            width: 100%;
+            max-width: 1200px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 4px 6px;
+            font-size: 12px;
+            text-align: center;
+        }
+        th {
+            background: #f0f0f0;
+        }
+        .year-switcher {
+            margin-bottom: 16px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <h1>NPB代表メンバー</h1>
+
+     YEAR切り替えUI ここから（新規実装） 
+    <div class="year-switcher">
+        <label for="year-select">年度を選択：</label>
+        <select id="year-select" onchange="onYearChange(this)">
+            {% for y in available_years %}
+                <option value="{{ y }}" {% if y == year %}selected{% endif %}>
+                    {{ y }}年
+                </option>
+            {% endfor %}
+        </select>
+        <span> 現在表示中：{{ year }} 年</span>
+    </div>
+
+    <script>
+        /YEAR切り替え: /representative/<year> に遷移
+        function onYearChange(sel) {
+            var year = sel.value;
+            window.location.href = "/representative/" + year;
+        }
+    </script>
+    YEAR切り替えUI ここまで 
+
+     ここから下は DataFrame 安全対応版（if で DataFrame を直接評価しない / iterrows 使用） -->
+
+    <!-- =========================
+         野手スタメン
+         ========================= 
+    {% set bat_starters = batters.get("starters") %}
+    {% if bat_starters is not none and bat_starters.shape[0] > 0 %}
+        <h2>野手スタメン</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>打順</th>
+                    <th>守備位置</th>
+                    <th>選手名</th>
+                    <th>チーム</th>
+                    <th>打率</th>
+                    <th>本塁打</th>
+                    <th>打点</th>
+                    <th>OPS</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for idx, row in bat_starters.iterrows() %}
+                    <tr>
+                        <td>{{ row.get("打順") or row.get("order") }}</td>
+                        <td>{{ row.get("守備") or row.get("position") }}</td>
+                        <td>{{ row.get("選手") or row.get("氏名") or row.get("name") or row.get("Name") }}</td>
+                        <td>{{ row.get("チーム") or row.get("team") or row.get("Team") }}</td>
+                        <td>{{ row.get("打率") or row.get("AVG") }}</td>
+                        <td>{{ row.get("本塁打") or row.get("HR") }}</td>
+                        <td>{{ row.get("打点") or row.get("RBI") }}</td>
+                        <td>{{ row.get("OPS") or row.get("ops") }}</td>
+                        <td>{{ row.get("Score") or row.get("score") }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+
+         野手ベンチ
+        
+    {% set bat_bench = batters.get("bench") %}
+    {% if bat_bench is not none and bat_bench.shape[0] > 0 %}
+        <h2>野手ベンチ</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>種別</th>
+                    <th>守備位置</th>
+                    <th>選手名</th>
+                    <th>チーム</th>
+                    <th>打率</th>
+                    <th>本塁打</th>
+                    <th>打点</th>
+                    <th>OPS</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for idx, row in bat_bench.iterrows() %}
+                    <tr>
+                        <td>{{ row.get("種別") or row.get("role") }}</td>
+                        <td>{{ row.get("守備") or row.get("position") }}</td>
+                        <td>{{ row.get("選手") or row.get("氏名") or row.get("name") or row.get("Name") }}</td>
+                        <td>{{ row.get("チーム") or row.get("team") or row.get("Team") }}</td>
+                        <td>{{ row.get("打率") or row.get("AVG") }}</td>
+                        <td>{{ row.get("本塁打") or row.get("HR") }}</td>
+                        <td>{{ row.get("打点") or row.get("RBI") }}</td>
+                        <td>{{ row.get("OPS") or row.get("ops") }}</td>
+                        <td>{{ row.get("Score") or row.get("score") }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    
+         投手スタメン（先発ローテ）
+    
+    {% set pit_starters = pitchers.get("starters") %}
+    {% if pit_starters is not none and pit_starters.shape[0] > 0 %}
+        <h2>投手（先発ローテ）</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>役割</th>
+                    <th>選手名</th>
+                    <th>チーム</th>
+                    <th>登板</th>
+                    <th>勝利</th>
+                    <th>敗戦</th>
+                    <th>防御率</th>
+                    <th>投球回</th>
+                    <th>奪三振</th>
+                    <th>WHIP</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for idx, row in pit_starters.iterrows() %}
+                    <tr>
+                        <td>{{ row.get("役割") or row.get("role") }}</td>
+                        <td>{{ row.get("選手") or row.get("氏名") or row.get("name") or row.get("Name") }}</td>
+                        <td>{{ row.get("チーム") or row.get("team") or row.get("Team") }}</td>
+                        <td>{{ row.get("登板") or row.get("G") }}</td>
+                        <td>{{ row.get("勝利") or row.get("W") }}</td>
+                        <td>{{ row.get("敗戦") or row.get("L") }}</td>
+                        <td>{{ row.get("防御率") or row.get("ERA") }}</td>
+                        <td>{{ row.get("投球回") or row.get("IP") }}</td>
+                        <td>{{ row.get("奪三振") or row.get("SO") or row.get("K") }}</td>
+                        <td>{{ row.get("WHIP") or row.get("whip") }}</td>
+                        <td>{{ row.get("Score") or row.get("score") }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+  
+         投手ブルペン（中継ぎ・抑え）
+         
+    {% set pit_bullpen = pitchers.get("bullpen") %}
+    {% if pit_bullpen is not none and pit_bullpen.shape[0] > 0 %}
+        <h2>投手（ブルペン）</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>役割</th>
+                    <th>選手名</th>
+                    <th>チーム</th>
+                    <th>登板</th>
+                    <th>勝利</th>
+                    <th>敗戦</th>
+                    <th>セーブ</th>
+                    <th>ホールド</th>
+                    <th>防御率</th>
+                    <th>投球回</th>
+                    <th>奪三振</th>
+                    <th>WHIP</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for idx, row in pit_bullpen.iterrows() %}
+                    <tr>
+                        <td>{{ row.get("役割") or row.get("role") }}</td>
+                        <td>{{ row.get("選手") or row.get("氏名") or row.get("name") or row.get("Name") }}</td>
+                        <td>{{ row.get("チーム") or row.get("team") or row.get("Team") }}</td>
+                        <td>{{ row.get("登板") or row.get("G") }}</td>
+                        <td>{{ row.get("勝利") or row.get("W") }}</td>
+                        <td>{{ row.get("敗戦") or row.get("L") }}</td>
+                        <td>{{ row.get("セーブ") or row.get("SV") }}</td>
+                        <td>{{ row.get("ホールド") or row.get("HLD") or row.get("H") }}</td>
+                        <td>{{ row.get("防御率") or row.get("ERA") }}</td>
+                        <td>{{ row.get("投球回") or row.get("IP") }}</td>
+                        <td>{{ row.get("奪三振") or row.get("SO") or row.get("K") }}</td>
+                        <td>{{ row.get("WHIP") or row.get("whip") }}</td>
+                        <td>{{ row.get("Score") or row.get("score") }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+     =========================
+         投手ベンチ（予備枠など）
+         ========================= 
+    {% set pit_bench = pitchers.get("bench") %}
+    {% if pit_bench is not none and pit_bench.shape[0] > 0 %}
+        <h2>投手ベンチ</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>役割</th>
+                    <th>選手名</th>
+                    <th>チーム</th>
+                    <th>登板</th>
+                    <th>勝利</th>
+                    <th>敗戦</th>
+                    <th>防御率</th>
+                    <th>投球回</th>
+                    <th>奪三振</th>
+                    <th>WHIP</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for idx, row in pit_bench.iterrows() %}
+                    <tr>
+                        <td>{{ row.get("役割") or row.get("role") }}</td>
+                        <td>{{ row.get("選手") or row.get("氏名") or row.get("name") or row.get("Name") }}</td>
+                        <td>{{ row.get("チーム") or row.get("team") or row.get("Team") }}</td>
+                        <td>{{ row.get("登板") or row.get("G") }}</td>
+                        <td>{{ row.get("勝利") or row.get("W") }}</td>
+                        <td>{{ row.get("敗戦") or row.get("L") }}</td>
+                        <td>{{ row.get("防御率") or row.get("ERA") }}</td>
+                        <td>{{ row.get("投球回") or row.get("IP") }}</td>
+                        <td>{{ row.get("奪三振") or row.get("SO") or row.get("K") }}</td>
+                        <td>{{ row.get("WHIP") or row.get("whip") }}</td>
+                        <td>{{ row.get("Score") or row.get("score") }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+</body>
+</html> --> 

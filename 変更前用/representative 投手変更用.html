@@ -1,0 +1,85 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>代表選出結果</title>
+</head>
+<body>
+    <h1>NPB 代表選出システム</h1>
+
+    <h2>【野手：スタメン】</h2>
+    <table border="1">
+        <tr>
+            <th>順位</th><th>選手</th><th>AVG</th><th>OPS</th>
+        </tr>
+        {% for idx, row in batters["starters"].iterrows() %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ row["Player"] }}</td>
+            <td>{{ row["AVG"] }}</td>
+            <td>{{ row["OPS"] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>【野手：ベンチ（4枠）】</h2>
+<ul>
+    {# 代打 #}
+    {% if batters["bench"]["pinch_hitter"] is not none %}
+        <li>代打：{{ batters["bench"]["pinch_hitter"]["Player"] }}</li>
+    {% else %}
+        <li>代打：該当者なし</li>
+    {% endif %}
+
+    {# 代走 #}
+    {% if batters["bench"]["runner"] is not none %}
+        <li>代走：{{ batters["bench"]["runner"]["Player"] }}</li>
+    {% else %}
+        <li>代走：該当者なし</li>
+    {% endif %}
+
+    {# 守備要員・ユーティリティは必ずいる想定ならそのままでOK #}
+    <li>守備：{{ batters["bench"]["defense"]["Player"] }}</li>
+    <li>ユーティリティ：{{ batters["bench"]["utility"]["Player"] }}</li>
+</ul>
+
+
+    <h2>【投手：先発5】</h2>
+    <table border="1">
+        <tr><th>順位</th><th>投手</th><th>ERA</th><th>Score</th></tr>
+        {% for idx, row in pitchers["SP"].iterrows() %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ row["Pitcher"] }}</td>
+            <td>{{ row["ERA"] }}</td>
+            <td>{{ row["Score"] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>【投手：中継ぎ4】</h2>
+    <table border="1">
+        <tr><th>順位</th><th>投手</th><th>ERA</th><th>Score</th></tr>
+        {% for idx, row in pitchers["RP"].iterrows() %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ row["Pitcher"] }}</td>
+            <td>{{ row["ERA"] }}</td>
+            <td>{{ row["Score"] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>【投手：抑え】</h2>
+    <p>{{ pitchers["CL"]["Pitcher"] }}（ERA: {{ pitchers["CL"]["ERA"] }}）</p>
+
+  <h2>【投手：ベンチ枠】</h2>
+    {% if pitchers["bench"] is not none %}
+        <p>{{ pitchers["bench"]["Pitcher"] }}（ERA: {{ pitchers["bench"]["ERA"] }}）</p>
+    {% else %}
+        <p>該当者なし</p>
+    {% endif %}
+
+
+</body>
+</html> -->

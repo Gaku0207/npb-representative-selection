@@ -1,0 +1,165 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>代表選出結果</title>
+</head>
+<body>
+    <h1>NPB 代表選出システム</h1>
+
+    <h2>【野手：スタメン】</h2>
+    <table border="1">
+        <tr>
+            <th>順位</th>
+            <th>選手</th>
+            <th>AVG</th>
+            <th>OBP</th>
+            <th>SLG</th>
+            <th>OPS</th>
+        </tr>
+        {% for idx, row in batters["starters"].iterrows() %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ row["Player"] }}</td>
+            <td>{{ "%.3f"|format(row["AVG"]) }}</td>
+            <td>{{ "%.3f"|format(row["OBP"]) }}</td>
+            <td>{{ "%.3f"|format(row["SLG"]) }}</td>
+            <td>{{ "%.3f"|format(row["OPS"]) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+  <h2>【野手：ベンチ（4枠）】</h2>
+<table border="1">
+    <tr>
+        <th>役割</th>
+        <th>選手</th>
+        <th>AVG</th>
+        <th>OBP</th>
+        <th>SLG</th>
+        <th>OPS</th>
+    </tr>
+
+    {# 代打 #}
+    {% if batters["bench"]["pinch_hitter"] is not none %}
+    <tr>
+        <td>代打</td>
+        <td>{{ batters["bench"]["pinch_hitter"]["Player"] }}</td>
+        <td>{{ "%.3f"|format(batters["bench"]["pinch_hitter"]["AVG"]) }}</td>
+        <td>{{ "%.3f"|format(batters["bench"]["pinch_hitter"]["OBP"]) }}</td>
+        <td>{{ "%.3f"|format(batters["bench"]["pinch_hitter"]["SLG"]) }}</td>
+        <td>{{ "%.3f"|format(batters["bench"]["pinch_hitter"]["OPS"]) }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td>代打</td>
+        <td colspan="5">該当者なし</td>
+    </tr>
+    {% endif %}
+
+    {# 代走 #}
+    {% if batters["bench"]["runner"] is not none %}
+    <tr>
+        <td>代走</td>
+        <td>{{ batters["bench"]["runner"]["Player"] }}</td>
+        <td>{{ "%.3f"|format(batters["bench"]["runner"]["AVG"]) }}</td>
+        <td>{{ "%.3f"|format(batters["bench"]["runner"]["OBP"]) }}</td>
+        <td>{{ "%.3f"|format(batters["bench"]["runner"]["SLG"]) }}</td>
+        <td>{{ "%.3f"|format(batters["bench"]["runner"]["OPS"]) }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td>代走</td>
+        <td colspan="5">該当者なし</td>
+    </tr>
+    {% endif %}
+
+    {# 守備要員 #}
+    {% if batters["bench"]["defense"] is not none %}
+    <tr>
+        <td>守備</td>
+        <td>{{ batters["bench"]["defense"]["Player"] }}</td>
+        <td>{{ "%.3f"|format(batters["bench"]["defense"]["AVG"]) }}</td>
+        <td>{{ "%.3f"|format(batters["bench"]["defense"]["OBP"]) }}</td>
+        <td>{{ "%.3f"|format(batters["bench"]["defense"]["SLG"]) }}</td>
+        <td>{{ "%.3f"|format(batters["bench"]["defense"]["OPS"]) }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td>守備</td>
+        <td colspan="5">該当者なし</td>
+    </tr>
+    {% endif %}
+
+    {# ユーティリティ #}
+    {% if batters["bench"]["utility"] is not none %}
+    <tr>
+        <td>ユーティリティ</td>
+        <td>{{ batters["bench"]["utility"]["Player"] }}</td>
+        <td>{{ "%.3f"|format(batters["bench"]["utility"]["AVG"]) }}</td>
+        <td>{{ "%.3f"|format(batters["bench"]["utility"]["OBP"]) }}</td>
+        <td>{{ "%.3f"|format(batters["bench"]["utility"]["SLG"]) }}</td>
+        <td>{{ "%.3f"|format(batters["bench"]["utility"]["OPS"]) }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td>ユーティリティ</td>
+        <td colspan="5">該当者なし</td>
+    </tr>
+    {% endif %}
+</table>
+
+    <h2>【投手：先発5】</h2>
+    <table border="1">
+        <tr><th>順位</th><th>投手</th><th>ERA</th><th>Score</th></tr>
+        {% for idx, row in pitchers["SP"].iterrows() %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ row["Pitcher"] }}</td>
+            <td>{{ "%.2f"|format(row["ERA"]) }}</td>
+            <td>{{ "%.1f"|format(row["Score"]) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>【投手：中継ぎ4】</h2>
+    <table border="1">
+        <tr><th>順位</th><th>投手</th><th>ERA</th><th>Score</th></tr>
+        {% for idx, row in pitchers["RP"].iterrows() %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ row["Pitcher"] }}</td>
+            <td>{{ "%.2f"|format(row["ERA"]) }}</td>
+            <td>{{ "%.1f"|format(row["Score"]) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>【投手：抑え】</h2>
+    <table border="1">
+        <tr><th>投手</th><th>ERA</th><th>Score</th></tr>
+        <tr>
+            <td>{{ pitchers["CL"]["Pitcher"] }}</td>
+            <td>{{ "%.2f"|format(pitchers["CL"]["ERA"]) }}</td>
+            <td>{{ "%.1f"|format(pitchers["CL"]["Score"]) }}</td>
+        </tr>
+    </table>
+
+    <h2>【投手：ベンチ枠】</h2>
+    {% if pitchers["bench"] is not none %}
+    <table border="1">
+        <tr><th>投手</th><th>ERA</th><th>Score</th></tr>
+        <tr>
+            <td>{{ pitchers["bench"]["Pitcher"] }}</td>
+            <td>{{ "%.2f"|format(pitchers["bench"]["ERA"]) }}</td>
+            <td>{{ "%.1f"|format(pitchers["bench"]["Score"]) }}</td>
+        </tr>
+    </table>
+    {% else %}
+        <p>該当者なし</p>
+    {% endif %}
+
+
+
+</body>
+</html> -->

@@ -1,0 +1,204 @@
+<!-- templates/representative.html
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>NPB代表メンバー</title>
+</head>
+<body>
+
+<h1>NPB代表メンバー</h1>
+
+<年度選択フォーム>
+<form method="get" action="{{ url_for('representative') }}">
+    <label for="year-select">表示する年度：</label>
+    <select id="year-select" name="year">
+        {% for y in available_years %}
+            <option value="{{ y }}" {% if year == y %}selected{% endif %}>
+                {{ y }}年
+            </option>
+        {% endfor %}
+    </select>
+    <button type="submit">表示</button>
+</form>
+
+{% if year %}
+<p>現在表示中：{{ year }}年</p>
+{% else %}
+<p>表示中の年度はありません。</p>
+{% endif %}
+
+<hr>
+
+<野手スタメン >
+<h2>野手スタメン（9人）</h2>
+
+{% if bat_starters %}
+<table border="1" cellspacing="0" cellpadding="4">
+    <thead>
+        <tr>
+            <th>チーム</th>
+            <th>守備位置</th>
+            <th>選手名</th>
+            <th>試合</th>
+            <th>打率</th>
+            <th>本塁打</th>
+            <th>打点</th>
+            <th>OPS</th>
+            <th>Score</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for p in bat_starters %}
+        <tr>
+            <td>{{ p.TEAM|default('') }}</td>
+            <Position列が無い場合は '-' で表示>
+            <td>{{ p.Position|default('-') }}</td>
+            <td>{{ p.Player|default('') }}</td>
+            <td>{{ p.G|default('') }}</td>
+            <td>{{ p.AVG|default('') }}</td>
+            <td>{{ p.HR|default('') }}</td>
+            <td>{{ p.RBI|default('') }}</td>
+            <td>{{ p.OPS|default('') }}</td>
+            <td>{{ p.Score|default('') }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>野手スタメンのデータがありません。</p>
+{% endif %}
+
+<hr>
+
+<野手ベンチ >
+<h2>野手ベンチ（最大4人）</h2>
+
+{% if bat_bench %}
+<table border="1" cellspacing="0" cellpadding="4">
+    <thead>
+        <tr>
+            <th>チーム</th>
+            <th>守備位置</th>
+            <th>選手名</th>
+            <th>試合</th>
+            <th>打率</th>
+            <th>本塁打</th>
+            <th>打点</th>
+            <th>OPS</th>
+            <th>Score</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for p in bat_bench %}
+        <tr>
+            <td>{{ p.TEAM|default('') }}</td>
+            <td>{{ p.Position|default('-') }}</td>
+            <td>{{ p.Player|default('') }}</td>
+            <td>{{ p.G|default('') }}</td>
+            <td>{{ p.AVG|default('') }}</td>
+            <td>{{ p.HR|default('') }}</td>
+            <td>{{ p.RBI|default('') }}</td>
+            <td>{{ p.OPS|default('') }}</td>
+            <td>{{ p.Score|default('') }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>野手ベンチのデータがありません。</p>
+{% endif %}
+
+<hr>
+
+<投手先発ローテ>
+<h2>投手（先発ローテ5人）</h2>
+
+{% if pit_starters %}
+<table border="1" cellspacing="0" cellpadding="4">
+    <thead>
+        <tr>
+            <th>役割</th>
+            <th>選手名</th>
+            <th>チーム</th>
+            <th>登板</th>
+            <th>勝利</th>
+            <th>敗戦</th>
+            <th>防御率</th>
+            <th>投球回</th>
+            <th>奪三振</th>
+            <th>WHIP</th>
+            <th>Score</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for p in pit_starters %}
+        <Role列が無い場合は「先発」として表示する例>
+        <tr>
+            <td>{{ p.Role|default('先発') }}</td>
+            <td>{{ p.Pitcher|default('') }}</td>
+            <td>{{ p.TEAM|default('') }}</td>
+            <td>{{ p.G|default('') }}</td>
+            <td>{{ p.W|default('') }}</td>
+            <td>{{ p.L|default('') }}</td>
+            <td>{{ p.ERA|default('') }}</td>
+            <td>{{ p.IP|default('') }}</td>
+            <td>{{ p.SO|default('') }}</td>
+            <td>{{ p.WHIP|default('') }}</td>
+            <td>{{ p.Score|default('') }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>投手先発ローテのデータがありません。</p>
+{% endif %}
+
+<hr>
+
+<投手ベンチ>
+<h2>投手ベンチ（最大5人）</h2>
+
+{% if pit_bench %}
+<table border="1" cellspacing="0" cellpadding="4">
+    <thead>
+        <tr>
+            <th>役割</th>
+            <th>選手名</th>
+            <th>チーム</th>
+            <th>登板</th>
+            <th>勝利</th>
+            <th>敗戦</th>
+            <th>防御率</th>
+            <th>投球回</th>
+            <th>奪三振</th>
+            <th>WHIP</th>
+            <th>Score</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for p in pit_bench %}
+        <Role列が無い場合は「救援」として表示する例>
+        <tr>
+            <td>{{ p.Role|default('救援') }}</td>
+            <td>{{ p.Pitcher|default('') }}</td>
+            <td>{{ p.TEAM|default('') }}</td>
+            <td>{{ p.G|default('') }}</td>
+            <td>{{ p.W|default('') }}</td>
+            <td>{{ p.L|default('') }}</td>
+            <td>{{ p.ERA|default('') }}</td>
+            <td>{{ p.IP|default('') }}</td>
+            <td>{{ p.SO|default('') }}</td>
+            <td>{{ p.WHIP|default('') }}</td>
+            <td>{{ p.Score|default('') }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>投手ベンチのデータがありません。</p>
+{% endif %}
+
+</body>
+</html> -->

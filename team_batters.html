@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ team_id }} {{ year }} Batters{% endblock %}
+
+{% block content %}
+<h1>{{ team_id }} {{ year }} Batters TOP10</h1>
+
+<form method="get">
+  Year:
+  <select name="year" onchange="this.form.submit()">
+    {% for y in years %}
+      <option value="{{ y }}" {% if y == year %}selected{% endif %}>{{ y }}</option>
+    {% endfor %}
+  </select>
+</form>
+
+<p>
+  <a href="{{ url_for('team_pitchers_view', team_id=team_id, year=year) }}">
+    Pitchers TOP10
+  </a>
+</p>
+
+<div style="overflow-x: auto;">
+  <table border="1" cellpadding="4" cellspacing="0">
+    <thead>
+      <tr>
+        <th>PLAYER</th>
+        <th>TEAM</th>
+        <th>AVG</th>
+        <th>OBP</th>
+        <th>SLG</th>
+        <th>OPS</th>
+        <th>HR</th>
+        <th>RBI</th>
+        <th>H</th>
+        <th>PA</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in batters.itertuples() %}
+      <tr>
+        <td>{{ row.PLAYER }}</td>
+        <td>{{ row.TEAM }}</td>
+        <td>{{ "%.3f"|format(row.AVG) if row.AVG is not none else "" }}</td>
+        <td>{{ "%.3f"|format(row.OBP) if row.OBP is not none else "" }}</td>
+        <td>{{ "%.3f"|format(row.SLG) if row.SLG is not none else "" }}</td>
+        <td>{{ "%.3f"|format(row.OPS) if row.OPS is not none else "" }}</td>
+        <td>{{ row.HR }}</td>
+        <td>{{ row.RBI }}</td>
+        <td>{{ row.H }}</td>
+        <td>{{ row.PA }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

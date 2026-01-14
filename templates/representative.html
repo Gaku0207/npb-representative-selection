@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>NPB代表メンバー</title>
+    <style>
+        /* ベースレイアウト */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* ヘッダー部分 */
+        .header {
+            background: linear-gradient(90deg, #111827, #1f2937);
+            color: #f9fafb;
+            padding: 16px 20px;
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            margin-bottom: 18px;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .header-sub {
+            font-size: 13px;
+            color: #e5e7eb;
+            margin-top: 4px;
+        }
+
+        .header-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .mode-switch {
+            font-size: 13px;
+            background: #111827;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(249,250,251,0.15);
+        }
+
+        .mode-switch span {
+            font-weight: 600;
+        }
+
+        .year-form {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+
+        .year-form select {
+            padding: 4px 6px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            font-size: 13px;
+        }
+
+        .btn-primary {
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: none;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            background: #3b82f6;
+            color: #f9fafb;
+        }
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .year-info {
+            margin-top: 4px;
+            font-size: 12px;
+            color: #d1d5db;
+        }
+
+        /* セクション共通カード */
+        .section-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 14px 16px 18px 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 6px 18px rgba(15,23,42,0.10);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 500;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .section-sub {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* テーブル */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 12px;
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: #f9fafb;
+        }
+
+        th, td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        th {
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        th:nth-child(1),
+        td:nth-child(1),
+        th:nth-child(2),
+        td:nth-child(2) {
+            text-align: left;
+        }
+
+        tbody tr:nth-child(odd) {
+            background: #fcfcfd;
+        }
+
+        tbody tr:hover {
+            background: #eff6ff;
+        }
+
+        /* 役割バッジ */
+        .role-chip {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .role-starter {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+        .role-middle {
+            background: #dcfce7;
+            color: #15803d;
+        }
+        .role-closer {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+        .role-bench {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        /* メッセージ */
+        .message-success {
+            margin-top: 6px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            background: #ecfdf5;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .cache-form {
+            margin-top: 8px;
+        }
+
+        .btn-outline {
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid #9ca3af;
+            background: #ffffff;
+            font-size: 12px;
+            cursor: pointer;
+            color: #374151;
+        }
+        .btn-outline:hover {
+            background: #f3f4f6;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header-controls {
+                margin-top: 10px;
+            }
+        }
+    /* ============================
+   スマホ用レイアウト調整
+   ============================ */
+@media (max-width: 768px) {
+
+  body {
+    font-size: 13px;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 代表ページなどで大見出しがある場合 */
+  h1 {
+    font-size: 20px;
+    margin: 8px 12px;
+  }
+
+  /* team_stats のカード類を少しコンパクトに */
+  .page-wrapper {
+    padding: 8px;
+  }
+
+  .section-card {
+    padding: 10px 8px 12px 8px;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-size: 14px;
+  }
+
+  .section-sub {
+    font-size: 11px;
+  }
+
+  /* テーブルは横スクロールを許可して崩れ防止 */
+  table {
+    font-size: 11px;
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;  /* iOS の慣性スクロール */
+    border-collapse: collapse;
+  }
+
+  thead, tbody {
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 6px;
+    white-space: nowrap;   /* 折り返さず横スクロールで見せる */
+  }
+
+  /* ヘッダー（team_stats のカラーバー）を縦積みに */
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .header-controls {
+    align-items: flex-start;
+  }
+
+  /* 球団切替ボタンが詰まりすぎないように */
+  .team-switch {
+    gap: 4px;
+  }
+
+  .team-pill {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+}
+    
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+    <!-- 球団切替フォーム -->
+<div style="margin: 12px 0; padding: 10px; background: #f9fafb; border-radius: 10px;">
+
+    <form method="get" action="{{ url_for('team_stats') }}" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <label>球団別ページへ：</label>
+
+        <!-- チーム選択 -->
+        <select name="team" style="padding:6px; border-radius:6px;">
+            {% for tid, label in team_labels.items() %}
+                <option value="{{ tid }}">{{ label }}</option>
+            {% endfor %}
+        </select>
+
+        <!-- 年度選択 -->
+        <select name="year" style="padding:6px; border-radius:6px;">
+            {% for y in available_years %}
+                <option value="{{ y }}" {% if y == year %}selected{% endif %}>{{ y }}年</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" style="padding:6px 12px; border-radius:6px; background:#111827; color:white; border:none;">
+            表示
+        </button>
+    </form>
+</div>
+
+
+    <!-- ヘッダー -->
+    <div class="header">
+        <div>
+            <h1 class="header-title">NPB代表メンバー</h1>
+            <p class="header-sub">
+                2010〜2025年 NPB12球団の成績から、日本代表風メンバーを自動選出
+            </p>
+        </div>
+
+        <div class="header-controls">
+            <div class="mode-switch">
+                <span>日本代表モード</span>
+                |
+                <a href="{{ url_for('team_stats', year=year, team='hawks') }}" style="color:#bfdbfe;">
+                    球団別代表モードへ
+                </a>
+            </div>
+            <!-- ←ここにログイン表示追加 -->
+                <div style="margin-top: 6px; font-size: 12px; text-align: right;">
+                {% if dev_mode %}
+                    <a href="/admin/clear_cache" style="color: red; font-weight: bold;">キャッシュ削除</a> |
+                    <a href="/logout">ログアウト</a>
+                {% else %}
+                    <a href="/login" style="color: #1d4ed8;">開発者ログイン</a>
+                {% endif %}
+                </div>
+
+            <form class="year-form" method="get" action="{{ url_for('representative') }}">
+                <label for="year-select">年度：</label>
+                <select id="year-select" name="year">
+                    {% for y in available_years %}
+                        <option value="{{ y }}" {% if year == y %}selected{% endif %}>
+                            {{ y }}年
+                        </option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn-primary">表示</button>
+            </form>
+        </div>
+
+        {% if year %}
+            <div class="year-info">
+                現在表示中：{{ year }}年 NPB全体代表
+            </div>
+        {% else %}
+            <div class="year-info">
+                表示中の年度はありません。
+            </div>
+        {% endif %}
+    </div>
+
+    {% if request.args.get("message") == "cache_cleared" %}
+      <div class="message-success">
+        キャッシュをクリアしました。次のアクセスからDBのデータを再読み込みしています。
+      </div>
+    {% endif %}
+
+    <!-- 野手スタメン -->
+    <section class="section-card">
+        <div class="section-header">
+            <div class="section-title">
+                野手スタメン
+                <span class="section-badge">9人</span>
+            </div>
+            <div class="section-sub">
+                PA・Score・打率・長打力を総合評価して選出
+            </div>
+        </div>
+
+        {% if bat_starters is not none and bat_starters|length > 0 %}
+        <table>
+            <thead>
+                <tr>
+                    <th>チーム</th>
+                    <th>選手名</th>
+                    <th>試合</th>
+                    <th>打率</th>
+                    <th>本塁打</th>
+                    <th>打点</th>
+                    <th>打席数</th>
+                    <th>OPS</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for p in bat_starters %}
+                <tr>
+                    <td>{{ p.TEAM|default('') }}</td>
+                    <td>{{ p.Player|default('') }}</td>
+                    <td>{{ p.G|default('') }}</td>
+                    <td>
+                        {% if p.AVG is not none and p.AVG != '' %}
+                            {{ "%.3f"|format(p.AVG|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>{{ p.HR|default('') }}</td>
+                    <td>{{ p.RBI|default('') }}</td>
+                    <td>{{ p.PA|default(p.TPA|default(p.G_PA|default(''))) }}</td>
+                    <td>
+                        {% if p.OPS is not none and p.OPS != '' %}
+                            {{ "%.3f"|format(p.OPS|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if p.Score is not none and p.Score != '' %}
+                            {{ "%.1f"|format(p.Score|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>野手スタメンのデータがありません。</p>
+        {% endif %}
+    </section>
+
+    <!-- 野手ベンチ -->
+    <section class="section-card">
+        <div class="section-header">
+            <div class="section-title">
+                野手ベンチ
+                <span class="section-badge">最大4人</span>
+            </div>
+            <div class="section-sub">
+                スタメンに次ぐ総合Score上位の野手
+            </div>
+        </div>
+
+        {% if bat_bench is not none and bat_bench|length > 0 %}
+        <table>
+            <thead>
+                <tr>
+                    <th>チーム</th>
+                    <th>選手名</th>
+                    <th>試合</th>
+                    <th>打率</th>
+                    <th>本塁打</th>
+                    <th>打点</th>
+                    <th>打席数</th>
+                    <th>OPS</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for p in bat_bench %}
+                <tr>
+                    <td>{{ p.TEAM|default('') }}</td>
+                    <td>{{ p.Player|default('') }}</td>
+                    <td>{{ p.G|default('') }}</td>
+                    <td>
+                        {% if p.AVG is not none and p.AVG != '' %}
+                            {{ "%.3f"|format(p.AVG|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>{{ p.HR|default('') }}</td>
+                    <td>{{ p.RBI|default('') }}</td>
+                    <td>{{ p.PA|default(p.TPA|default(p.G_PA|default(''))) }}</td>
+                    <td>
+                        {% if p.OPS is not none and p.OPS != '' %}
+                            {{ "%.3f"|format(p.OPS|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if p.Score is not none and p.Score != '' %}
+                            {{ "%.1f"|format(p.Score|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>野手ベンチのデータがありません。</p>
+        {% endif %}
+    </section>
+
+    <!-- 投手先発ローテ -->
+    <section class="section-card">
+        <div class="section-header">
+            <div class="section-title">
+                投手（先発ローテ）
+                <span class="section-badge">5人</span>
+            </div>
+            <div class="section-sub">
+                GS・IP・Scoreを基準にしたローテーション投手
+            </div>
+        </div>
+
+        {% if pit_starters is not none and pit_starters|length > 0 %}
+        <table>
+            <thead>
+                <tr>
+                    <th>役割</th>
+                    <th>選手名</th>
+                    <th>チーム</th>
+                    <th>登板</th>
+                    <th>勝利</th>
+                    <th>敗戦</th>
+                    <th>防御率</th>
+                    <th>投球回</th>
+                    <th>奪三振</th>
+                    <th>WHIP</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for p in pit_starters %}
+                <tr>
+                    <td>
+                        <span class="role-chip role-starter">
+                            {{ p.Role|default('先発') }}
+                        </span>
+                    </td>
+                    <td>{{ p.Pitcher|default('') }}</td>
+                    <td>{{ p.TEAM|default('') }}</td>
+                    <td>{{ p.G|default('') }}</td>
+                    <td>{{ p.W|default('') }}</td>
+                    <td>{{ p.L|default('') }}</td>
+                    <td>
+                        {% if p.ERA is not none and p.ERA != '' %}
+                            {{ "%.3f"|format(p.ERA|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>{{ p.IP|default('') }}</td>
+                    <td>{{ p.SO|default('') }}</td>
+                    <td>
+                        {% if p.WHIP is not none and p.WHIP != '' %}
+                            {{ "%.3f"|format(p.WHIP|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if p.Score is not none and p.Score != '' %}
+                            {{ "%.1f"|format(p.Score|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>投手先発ローテのデータがありません。</p>
+        {% endif %}
+    </section>
+
+    {# 投手ベンチの内訳集計（中継ぎ・抑え・ベンチ） #}
+    {% if pit_bench is not none %}
+        {% set middle_list = pit_bench | selectattr('Role', 'equalto', '中継ぎ') | list %}
+        {% set closer_list = pit_bench | selectattr('Role', 'equalto', '抑え') | list %}
+        {% set bench_list  = pit_bench | selectattr('Role', 'equalto', 'ベンチ') | list %}
+        {% set n_middle = middle_list|length %}
+        {% set n_closer = closer_list|length %}
+        {% set n_bench  = bench_list|length %}
+    {% else %}
+        {% set n_middle = 0 %}
+        {% set n_closer = 0 %}
+        {% set n_bench  = 0 %}
+    {% endif %}
+
+    <!-- 投手ベンチ -->
+    <section class="section-card">
+        <div class="section-header">
+            <div class="section-title">
+                投手ベンチ
+                <span class="section-badge">
+                    中継ぎ {{ n_middle }}人・抑え {{ n_closer }}人・ベンチ {{ n_bench }}人
+                </span>
+            </div>
+            <div class="section-sub">
+                救援陣＋予備枠。IP・ERA・奪三振・Scoreから選出。
+            </div>
+        </div>
+
+        {% if pit_bench is not none and pit_bench|length > 0 %}
+        <table>
+            <thead>
+                <tr>
+                    <th>役割</th>
+                    <th>選手名</th>
+                    <th>チーム</th>
+                    <th>登板</th>
+                    <th>勝利</th>
+                    <th>敗戦</th>
+                    <th>防御率</th>
+                    <th>投球回</th>
+                    <th>奪三振</th>
+                    <th>WHIP</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for p in pit_bench %}
+                <tr>
+                    <td>
+                        {% set role = p.Role|default('救援') %}
+                        {% if role == '中継ぎ' %}
+                            <span class="role-chip role-middle">{{ role }}</span>
+                        {% elif role == '抑え' %}
+                            <span class="role-chip role-closer">{{ role }}</span>
+                        {% elif role == 'ベンチ' %}
+                            <span class="role-chip role-bench">{{ role }}</span>
+                        {% else %}
+                            <span class="role-chip">{{ role }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ p.Pitcher|default('') }}</td>
+                    <td>{{ p.TEAM|default('') }}</td>
+                    <td>{{ p.G|default('') }}</td>
+                    <td>{{ p.W|default('') }}</td>
+                    <td>{{ p.L|default('') }}</td>
+                    <td>
+                        {% if p.ERA is not none and p.ERA != '' %}
+                            {{ "%.3f"|format(p.ERA|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>{{ p.IP|default('') }}</td>
+                    <td>{{ p.SO|default('') }}</td>
+                    <td>
+                        {% if p.WHIP is not none and p.WHIP != '' %}
+                            {{ "%.3f"|format(p.WHIP|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if p.Score is not none and p.Score != '' %}
+                            {{ "%.1f"|format(p.Score|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>投手ベンチのデータがありません。</p>
+        {% endif %}
+    </section>
+
+    {% if message %}
+      <div class="message-success">
+        {{ message }}
+      </div>
+    {% endif %}
+
+    <form action="{{ url_for('admin_clear_cache') }}" method="post" class="cache-form">
+      <button type="submit" class="btn-outline">キャッシュをクリアする（開発用）</button>
+    </form>
+
+</div>
+
+</body>
+</html>

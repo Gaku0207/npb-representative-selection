@@ -1,0 +1,54 @@
+<!-- <!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>ソフトバンク TOP10 / 代表選出</title>
+</head>
+<body>
+    <h1>ソフトバンク TOP10（デモ画面）</h1>
+
+    <h2>打者 TOP10（OPS順）</h2>
+    <table border="1">
+        <tr>
+            <th>順位</th><th>選手</th><th>AVG</th><th>OBP</th><th>SLG</th><th>OPS</th>
+        </tr>
+        {% for idx, row in batters.iterrows() %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ row["Player"] }}</td>
+            <td>{{ "%.3f"|format(row["AVG"]) }}</td>
+            <td>{{ "%.3f"|format(row["OBP"]) }}</td>
+            <td>{{ "%.3f"|format(row["SLG"]) }}</td>
+            <td>{{ "%.3f"|format(row["OPS"]) }}</td>
+
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>投手 TOP10（Score順）</h2>
+    <table border="1">
+        <tr>
+            <th>順位</th><th>投手</th><th>ERA</th><th>IP</th><th>SO</th><th>Score</th>
+        </tr>
+        {% for idx, row in pitchers.iterrows() %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ row["Pitcher"] }}</td>
+            <td>{{ row["ERA"] }}</td>
+            <td>{{ row["IP"] }}</td>
+            <td>{{ row["SO"] }}</td>
+            <td>{{ "%.2f"|format(row["ERA"]) }}</td>
+            <td>{{ "%.1f"|format(row["IP"]) }}</td>
+            <td>{{ "%d"|format(row["SO"]) }}</td>
+            <td>{{ "%.1f"|format(row["Score"]) }}</td>
+
+        </tr>
+        {% endfor %}
+    </table>
+
+    <hr>
+    <p>
+        <a href="/representative">▶ 代表メンバーを見る（リーグ全体から選出）</a>
+    </p>
+</body>
+</html> -->

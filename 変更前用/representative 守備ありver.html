@@ -1,0 +1,214 @@
+<!-- <!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>NPB代表メンバー</title>
+    <style>
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+        h1 { margin-bottom: 0.5rem; }
+        h2 { margin-top: 2rem; }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 4px 6px;
+            font-size: 12px;
+            text-align: center;
+        }
+        th {
+            background: #f5f5f5;
+        }
+        .section-title {
+            margin-top: 1.5rem;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .year-bar {
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>NPB代表メンバー</h1>
+
+<div class="year-bar">
+    <form method="get" action="{{ url_for('representative') }}">
+        <label>年度を選択：
+            <select name="year" onchange="this.form.submit()">
+                {% for y in available_years %}
+                    <option value="{{ y }}" {% if year == y %}selected{% endif %}>{{ y }}年</option>
+                {% endfor %}
+            </select>
+        </label>
+        <span>　現在表示中：{{ year }}年</span>
+    </form>
+</div>
+
+<hr>
+
+<div class="section-title">野手スタメン</div>
+
+{% if bat_starters is not none and bat_starters|length > 0 %}
+<table>
+    <thead>
+    <tr>
+        <th>チーム</th>
+        <th>守備位置</th>
+        <th>選手名</th>
+        <th>試合</th>
+        <th>打率</th>
+        <th>本塁打</th>
+        <th>打点</th>
+        <th>OPS</th>
+        <th>Score</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for row in bat_starters %}
+        <tr>
+            <td>{{ row.get("Team") or row.get("チーム") }}</td>
+            <td>{{ row.get("Pos") or row.get("Position") or row.get("守備位置") }}</td>
+            <td>{{ row.get("Player") or row.get("選手名") }}</td>
+            <td>{{ row.get("G") or row.get("試合") }}</td>
+            <td>{{ row.get("AVG") or row.get("打率") }}</td>
+            <td>{{ row.get("HR") or row.get("本塁打") }}</td>
+            <td>{{ row.get("RBI") or row.get("打点") }}</td>
+            <td>{{ row.get("OPS") }}</td>
+            <td>{{ row.get("Score") }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>野手スタメンのデータがありません。</p>
+{% endif %}
+
+
+<div class="section-title">野手ベンチ</div>
+
+{% if bat_bench is not none and bat_bench|length > 0 %}
+<table>
+    <thead>
+    <tr>
+        <th>チーム</th>
+        <th>守備位置</th>
+        <th>選手名</th>
+        <th>試合</th>
+        <th>打率</th>
+        <th>本塁打</th>
+        <th>打点</th>
+        <th>OPS</th>
+        <th>Score</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for row in bat_bench %}
+        <tr>
+            <td>{{ row.get("Team") or row.get("チーム") }}</td>
+            <td>{{ row.get("Pos") or row.get("Position") or row.get("守備位置") }}</td>
+            <td>{{ row.get("Player") or row.get("選手名") }}</td>
+            <td>{{ row.get("G") or row.get("試合") }}</td>
+            <td>{{ row.get("AVG") or row.get("打率") }}</td>
+            <td>{{ row.get("HR") or row.get("本塁打") }}</td>
+            <td>{{ row.get("RBI") or row.get("打点") }}</td>
+            <td>{{ row.get("OPS") }}</td>
+            <td>{{ row.get("Score") }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>野手ベンチのデータがありません。</p>
+{% endif %}
+
+<hr>
+
+<div class="section-title">投手（先発ローテ）</div>
+
+{% if pit_starters is not none and pit_starters|length > 0 %}
+<table>
+    <thead>
+    <tr>
+        <th>役割</th>
+        <th>選手名</th>
+        <th>チーム</th>
+        <th>登板</th>
+        <th>勝利</th>
+        <th>敗戦</th>
+        <th>防御率</th>
+        <th>投球回</th>
+        <th>奪三振</th>
+        <th>WHIP</th>
+        <th>Score</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for row in pit_starters %}
+        <tr>
+            <td>{{ row.get("Role") or row.get("役割") }}</td>
+            <td>{{ row.get("Pitcher") or row.get("Player") or row.get("選手名") }}</td>
+            <td>{{ row.get("Team") or row.get("チーム") }}</td>
+            <td>{{ row.get("G") or row.get("登板") }}</td>
+            <td>{{ row.get("W") or row.get("勝利") }}</td>
+            <td>{{ row.get("L") or row.get("敗戦") }}</td>
+            <td>{{ row.get("ERA") or row.get("防御率") }}</td>
+            <td>{{ row.get("IP") or row.get("投球回") }}</td>
+            <td>{{ row.get("SO") or row.get("奪三振") }}</td>
+            <td>{{ row.get("WHIP") }}</td>
+            <td>{{ row.get("Score") }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>投手（先発ローテ）のデータがありません。</p>
+{% endif %}
+
+
+<div class="section-title">投手ベンチ</div>
+
+{% if pit_bench is not none and pit_bench|length > 0 %}
+<table>
+    <thead>
+    <tr>
+        <th>役割</th>
+        <th>選手名</th>
+        <th>チーム</th>
+        <th>登板</th>
+        <th>勝利</th>
+        <th>敗戦</th>
+        <th>防御率</th>
+        <th>投球回</th>
+        <th>奪三振</th>
+        <th>WHIP</th>
+        <th>Score</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for row in pit_bench %}
+        <tr>
+            <td>{{ row.get("Role") or row.get("役割") }}</td>
+            <td>{{ row.get("Pitcher") or row.get("Player") or row.get("選手名") }}</td>
+            <td>{{ row.get("Team") or row.get("チーム") }}</td>
+            <td>{{ row.get("G") or row.get("登板") }}</td>
+            <td>{{ row.get("W") or row.get("勝利") }}</td>
+            <td>{{ row.get("L") or row.get("敗戦") }}</td>
+            <td>{{ row.get("ERA") or row.get("防御率") }}</td>
+            <td>{{ row.get("IP") or row.get("投球回") }}</td>
+            <td>{{ row.get("SO") or row.get("奪三振") }}</td>
+            <td>{{ row.get("WHIP") }}</td>
+            <td>{{ row.get("Score") }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>投手ベンチのデータがありません。</p>
+{% endif %}
+
+</body>
+</html> -->

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ year }}年 {{ team_name }} チーム成績</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            background: #f3f4f6;
+            color: #111827;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .header {
+            color: #f9fafb;
+            padding: 16px 20px;
+            border-radius: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.20);
+            margin-bottom: 18px;
+        }
+        .header-main {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .team-name {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        .header-sub {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        .header-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            font-size: 12px;
+        }
+        .mode-switch {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(17,24,39,0.25);
+            border: 1px solid rgba(249,250,251,0.25);
+        }
+        .year-form {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .year-form select {
+            padding: 4px 6px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            font-size: 13px;
+        }
+        .btn-primary {
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: none;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            background: rgba(249,250,251,0.95);
+            color: #111827;
+        }
+        .btn-primary:hover {
+            background: #e5e7eb;
+        }
+
+        .year-info {
+            margin-top: 4px;
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        /* チーム切替 */
+        .team-switch {
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .team-pill {
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(31,41,55,0.2);
+            font-size: 11px;
+            background: #f9fafb;
+            color: #111827;
+        }
+        .team-pill.active {
+            background: #111827;
+            color: #f9fafb;
+        }
+
+        /* セクション共通 */
+        .section-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 14px 16px 18px 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 6px 18px rgba(15,23,42,0.10);
+        }
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 500;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+        .section-sub {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* サマリーカード */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 6px;
+        }
+        .summary-item {
+            background: #f9fafb;
+            border-radius: 10px;
+            padding: 8px 10px;
+            border: 1px solid #e5e7eb;
+        }
+        .summary-label {
+            font-size: 11px;
+            color: #6b7280;
+        }
+        .summary-value {
+            margin-top: 4px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+        .summary-unit {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-left: 4px;
+        }
+
+        /* テーブル */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 12px;
+        }
+        thead {
+            background: #f9fafb;
+        }
+        th, td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: right;
+            white-space: nowrap;
+        }
+        th {
+            font-weight: 600;
+            color: #4b5563;
+        }
+        th:nth-child(1),
+        td:nth-child(1),
+        th:nth-child(2),
+        td:nth-child(2) {
+            text-align: left;
+        }
+        tbody tr:nth-child(odd) {
+            background: #fcfcfd;
+        }
+        tbody tr:hover {
+            background: #eff6ff;
+        }
+
+        @media (max-width: 900px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 640px) {
+            .summary-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .header-controls {
+                align-items: flex-start;
+            }
+        }
+    /* ============================
+   スマホ用レイアウト調整
+   ============================ */
+@media (max-width: 768px) {
+
+  body {
+    font-size: 13px;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 代表ページなどで大見出しがある場合 */
+  h1 {
+    font-size: 20px;
+    margin: 8px 12px;
+  }
+
+  /* team_stats のカード類を少しコンパクトに */
+  .page-wrapper {
+    padding: 8px;
+  }
+
+  .section-card {
+    padding: 10px 8px 12px 8px;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-size: 14px;
+  }
+
+  .section-sub {
+    font-size: 11px;
+  }
+
+  /* テーブルは横スクロールを許可して崩れ防止 */
+  table {
+    font-size: 11px;
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;  /* iOS の慣性スクロール */
+    border-collapse: collapse;
+  }
+
+  thead, tbody {
+    width: 100%;
+  }
+
+  th, td {
+    padding: 4px 6px;
+    white-space: nowrap;   /* 折り返さず横スクロールで見せる */
+  }
+
+  /* ヘッダー（team_stats のカラーバー）を縦積みに */
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .header-controls {
+    align-items: flex-start;
+  }
+
+  /* 球団切替ボタンが詰まりすぎないように */
+  .team-switch {
+    gap: 4px;
+  }
+
+  .team-pill {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+}
+    
+    </style>
+</head>
+<body>
+
+{# チームごとのテーマカラー決定 #}
+{% set primary = '#4b5563' %}
+{% set dark = '#111827' %}
+
+{% if team == 'giants' %}
+  {% set primary = '#f97316' %}
+  {% set dark = '#9a3412' %}
+{% elif team == 'fighters' %}
+  {% set primary = '#0d9488' %}
+  {% set dark = '#115e59' %}
+{% elif team == 'hawks' %}
+  {% set primary = '#facc15' %}
+  {% set dark = '#854d0e' %}
+{% elif team == 'lions' %}
+  {% set primary = '#1d4ed8' %}
+  {% set dark = '#1e3a8a' %}
+{% elif team == 'marines' %}
+  {% set primary = '#111827' %}
+  {% set dark = '#020617' %}
+{% elif team == 'buffaloes' %}
+  {% set primary = '#1d4ed8' %}
+  {% set dark = '#020617' %}
+{% elif team == 'eagles' %}
+  {% set primary = '#b91c1c' %}
+  {% set dark = '#7f1d1d' %}
+{% elif team == 'tigers' %}
+  {% set primary = '#facc15' %}
+  {% set dark = '#3f6212' %}
+{% elif team == 'dragons' %}
+  {% set primary = '#2563eb' %}
+  {% set dark = '#1e3a8a' %}
+{% elif team == 'swallows' %}
+  {% set primary = '#16a34a' %}
+  {% set dark = '#166534' %}
+{% elif team == 'baystars' %}
+  {% set primary = '#3b82f6' %}
+  {% set dark = '#1d4ed8' %}
+{% elif team == 'carp' %}
+  {% set primary = '#b91c1c' %}
+  {% set dark = '#7f1d1d' %}
+{% endif %}
+
+<div class="page-wrapper">
+  <div class="header"
+     style="--c1: {{ dark|default('#1f2937') }};
+            --c2: {{ primary|default('#3b82f6') }};
+            background: linear-gradient(110deg, var(--c1), var(--c2));">
+
+        <div class="header-main">
+            <div class="team-name">
+                {{ year }}年 {{ team_name }}
+            </div>
+            <div class="header-sub">
+                チーム成績ダッシュボード（打撃TOP10・投手TOP10・チームサマリー）
+            </div>
+            <div class="year-info">
+                表示年度切り替えは右側のフォームから行えます。
+            </div>
+        </div>
+
+        <div class="header-controls">
+            <div class="mode-switch">
+                <a href="{{ url_for('representative', year=year) }}">日本代表モードへ戻る</a>
+                |
+                <span>球団別モード</span>
+            </div>
+            <form class="year-form" method="get" action="{{ url_for('team_stats') }}">
+                <input type="hidden" name="team" value="{{ team }}">
+                <label for="year-select">年度：</label>
+                <select id="year-select" name="year">
+                    {% for y in available_years %}
+                        <option value="{{ y }}" {% if year == y %}selected{% endif %}>
+                            {{ y }}年
+                        </option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn-primary">表示</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 球団切替ボタン -->
+    <div class="team-switch">
+        {% for tid in team_ids %}
+            <a href="{{ url_for('team_stats', year=year, team=tid) }}"
+               class="team-pill {% if tid == team %}active{% endif %}">
+                {{ team_labels[tid] }}
+            </a>
+        {% endfor %}
+    </div>
+
+    <!-- チームサマリー -->
+    <section class="section-card">
+        <div class="section-header">
+            <div class="section-title">
+                チームサマリー
+                <span class="section-badge">攻守の指標まとめ</span>
+            </div>
+            <div class="section-sub">
+                打撃はチーム全打者ベース、投手はチーム全投手ベースで集計。
+            </div>
+        </div>
+
+        <div class="summary-grid">
+            <div class="summary-item">
+                <div class="summary-label">総本塁打本数</div>
+                <div class="summary-value">
+                    {% if summary.total_hr is not none %}
+                        {{ summary.total_hr }}
+                    {% else %}
+                        -
+                    {% endif %}
+                    <span class="summary-unit">本</span>
+                </div>
+            </div>
+
+            <div class="summary-item">
+                <div class="summary-label">1試合平均得点</div>
+                <div class="summary-value">
+                    {% if summary.avg_runs_per_game is not none %}
+                        {{ "%.2f"|format(summary.avg_runs_per_game) }}
+                    {% else %}
+                        -
+                    {% endif %}
+                    <span class="summary-unit">点/試合（RBI/143）</span>
+                </div>
+            </div>
+
+            <div class="summary-item">
+                <div class="summary-label">上位打者平均打率（この画面の打者）</div>
+                <div class="summary-value">
+                    {% if summary.top_hitters_avg is not none %}
+                        {{ "%.3f"|format(summary.top_hitters_avg) }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="summary-item">
+                <div class="summary-label">投手平均防御率</div>
+                <div class="summary-value">
+                    {% if summary.avg_era is not none %}
+                        {{ "%.2f"|format(summary.avg_era) }}
+                    {% else %}
+                        -
+                    {% endif %}
+                    <span class="summary-unit">ERA</span>
+                </div>
+            </div>
+
+            <div class="summary-item">
+                <div class="summary-label">チーム総奪三振</div>
+                <div class="summary-value">
+                    {% if summary.total_so is not none %}
+                        {{ summary.total_so }}
+                    {% else %}
+                        -
+                    {% endif %}
+                    <span class="summary-unit">奪三振</span>
+                </div>
+            </div>
+
+            <div class="summary-item">
+                <div class="summary-label">チーム平均奪三振率</div>
+                <div class="summary-value">
+                    {% if summary.avg_k9 is not none %}
+                        {{ "%.2f"|format(summary.avg_k9) }}
+                    {% else %}
+                        -
+                    {% endif %}
+                    <span class="summary-unit">K/9</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 打者 TOP10 -->
+    <section class="section-card">
+        <div class="section-header">
+            <div class="section-title">
+                打者TOP10（OPS順）
+                <span class="section-badge">PA・OPS・長打力重視</span>
+            </div>
+            <div class="section-sub">
+                一定以上の打席数がある日本人打者の中から、OPSと長打傾向で上位を表示。
+            </div>
+        </div>
+
+        {% if batters is not none and batters|length > 0 %}
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>選手名</th>
+                    <th>試合</th>
+                    <th>打率</th>
+                    <th>本塁打</th>
+                    <th>打点</th>
+                    <th>打席</th>
+                    <th>出塁率</th>
+                    <th>長打率</th>
+                    <th>OPS</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for row in batters %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ row.Player }}</td>
+                    <td>{{ row.G }}</td>
+                    <td>
+                        {% if row.AVG is defined and row.AVG is not none %}
+                            {{ "%.3f"|format(row.AVG|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>{{ row.HR }}</td>
+                    <td>{{ row.RBI }}</td>
+                    <td>{{ row.PA }}</td>
+                    <td>
+                        {% if row.OBP is defined and row.OBP is not none and row.OBP == row.OBP %}
+                             {{ "%.3f"|format(row.OBP|float) }}
+                       {% else %}
+        -
+                       {% endif %}
+                   </td>
+                    <td>
+                        {% if row.SLG is defined and row.SLG is not none %}
+                            {{ "%.3f"|format(row.SLG|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if row.OPS is defined and row.OPS is not none %}
+                            {{ "%.3f"|format(row.OPS|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if row.Score is defined and row.Score is not none %}
+                            {{ "%.1f"|format(row.Score|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>表示可能な打者データがありません。</p>
+        {% endif %}
+    </section>
+
+    <!-- 投手 TOP10 -->
+    <section class="section-card">
+        <div class="section-header">
+            <div class="section-title">
+                投手TOP10（Score順）
+                <span class="section-badge">IP・三振・ERA・WHIP重視</span>
+            </div>
+            <div class="section-sub">
+                一定以上の投球回がある日本人投手の中から、総合Scoreで上位を表示。
+            </div>
+        </div>
+
+        {% if pitchers is not none and pitchers|length > 0 %}
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>投手名</th>
+                    <th>登板</th>
+                    <th>勝</th>
+                    <th>敗</th>
+                    <th>投球回</th>
+                    <th>防御率</th>
+                    <th>奪三振</th>
+                    <th>WHIP</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for row in pitchers %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ row.Pitcher }}</td>
+                    <td>{{ row.G }}</td>
+                    <td>{{ row.W }}</td>
+                    <td>{{ row.L }}</td>
+                    <td>{{ row.IP }}</td>
+                    <td>
+                        {% if row.ERA is defined and row.ERA is not none %}
+                            {{ "%.3f"|format(row.ERA|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>{{ row.SO }}</td>
+                    <td>
+                        {% if row.WHIP is defined and row.WHIP is not none %}
+                            {{ "%.3f"|format(row.WHIP|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if row.Score is defined and row.Score is not none %}
+                            {{ "%.1f"|format(row.Score|float) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>表示可能な投手データがありません。</p>
+        {% endif %}
+    </section>
+
+</div>
+
+</body>
+</html>

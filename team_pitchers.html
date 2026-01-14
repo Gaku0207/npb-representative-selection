@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ team_id }} {{ year }} Pitchers{% endblock %}
+
+{% block content %}
+<h1>{{ team_id }} {{ year }} Pitchers TOP10</h1>
+
+<form method="get">
+  Year:
+  <select name="year" onchange="this.form.submit()">
+    {% for y in years %}
+      <option value="{{ y }}" {% if y == year %}selected{% endif %}>{{ y }}</option>
+    {% endfor %}
+  </select>
+</form>
+
+<p>
+  <a href="{{ url_for('team_batters_view', team_id=team_id, year=year) }}">
+    Batters TOP10
+  </a>
+</p>
+
+<div style="overflow-x: auto;">
+  <table border="1" cellpadding="4" cellspacing="0">
+    <thead>
+      <tr>
+        <th>PLAYER</th>
+        <th>TEAM</th>
+        <th>G</th>
+        <th>IP</th>
+        <th>ERA</th>
+        <th>SO</th>
+        <th>BB</th>
+        <th>SV</th>
+        <th>HLD</th>
+        <th>WHIP</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in pitchers.itertuples() %}
+      <tr>
+        <td>{{ row.PLAYER }}</td>
+        <td>{{ row.TEAM }}</td>
+        <td>{{ getattr(row, 'G', '') }}</td>
+        <td>{{ getattr(row, 'IP', '') }}</td>
+        <td>{{ getattr(row, 'ERA', '') }}</td>
+        <td>{{ getattr(row, 'SO', '') }}</td>
+        <td>{{ getattr(row, 'BB', '') }}</td>
+        <td>{{ getattr(row, 'SV', '') }}</td>
+        <td>{{ getattr(row, 'HLD', '') }}</td>
+        <td>{{ getattr(row, 'WHIP', '') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

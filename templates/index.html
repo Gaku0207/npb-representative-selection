@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>NPB代表選出システム</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            background: #f3f4f6;
+            color: #111827;
+            text-align: center;
+        }
+        .container {
+            margin-top: 80px;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .btn {
+            background: #1d4ed8;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #2563eb;
+        }
+        .year-select {
+            margin-top: 20px;
+            font-size: 16px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>NPB代表選出システム</h1>
+
+    <form method="get" action="{{ url_for('representative') }}">
+        <select name="year" class="year-select">
+            {% for y in available_years %}
+                <option value="{{ y }}" {% if loop.last %}selected{% endif %}>
+                    {{ y }}年
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+        <button type="submit" class="btn">
+            日本代表を表示
+        </button>
+    </form>
+
+    <br><br>
+
+    <a href="{{ url_for('team_stats', year=latest_year, team='hawks') }}"
+       class="btn" style="background:#111827;">
+        球団別成績を見る
+    </a>
+
+</div>
+
+</body>
+</html>

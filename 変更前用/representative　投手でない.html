@@ -1,0 +1,126 @@
+<!-- <!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>代表選出結果</title>
+  <favicon設定 -->
+  <!-- <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #fafafa;
+      margin: 20px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    h2 {
+      margin-top: 40px;
+      padding: 8px;
+      border-left: 6px solid #333;
+      background-color: #f2f2f2;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #333;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    } -->
+
+    <!-- /* 役割ごとの色分け */
+    .batters-starters th { background-color: #1e90ff; }
+    .batters-bench th { background-color: #87cefa; }
+    .pitchers-sp th { background-color: #2e8b57; }
+    .pitchers-rp th { background-color: #ffd700; color: #333; }
+    .pitchers-cl th { background-color: #dc143c; }
+    .pitchers-bench th { background-color: #808080; }
+  </style>
+</head>
+<body>
+  <-- 年度つきタイトル -->
+   <!-- <h1>代表選出結果（{{ year }}年シーズン）</h1> -->
+
+  <!-- 年度セレクタ -->
+  <!-- <div style="margin-bottom: 16px; text-align: center;">
+    {% if available_years %}
+      <label for="year-select">年度：</label>
+      <select id="year-select" onchange="onYearChange()">
+        {% for y in available_years %}
+          <option value="{{ y }}" {% if y == year %}selected{% endif %}>
+            {{ y }}年
+          </option>
+        {% endfor %}
+      </select>
+      <span style="margin-left: 8px;">現在表示中：{{ year }}年シーズン</span>
+    {% else %}
+      <span>利用可能な年度情報が見つかりません。</span>
+    {% endif %}
+  </div>
+
+  <script>
+    function onYearChange() {
+      var select = document.getElementById('year-select');
+      var year = select.value; -->
+      <!-- // /representative/<year> に遷移
+      window.location.href = "/representative/" + year;
+    }
+  </script>
+
+  <-- 打者スタメン -->
+  <!-- <h2>打者スタメン</h2>
+  <table class="batters-starters">
+    <thead>
+      <tr>
+        <th>順位</th><th>選手</th><th>AVG</th><th>OPS</th><th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for _, row in batters["starters"].iterrows() %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ row.Player }}</td>
+        <td>{{ "%.3f"|format(row.AVG) }}</td>
+        <td>{{ "%.3f"|format(row.OPS) }}</td>
+        <td>{{ "%.0f"|format(row.Score) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>  -->
+
+  <!-- 打者ベンチ -->
+  <!-- <h2>打者ベンチ</h2>
+  <table class="batters-bench">
+    <thead>
+      <tr>
+        <th>順位</th><th>選手</th><th>AVG</th><th>OPS</th><th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for _, row in batters["bench"].iterrows() %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ row.Player }}</td>
+        <td>{{ "%.3f"|format(row.AVG) }}</td>
+        <td>{{ "%.3f"|format(row.OPS) }}</td>
+        <td>{{ "%.0f"|format(row.Score) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table> -->
+
+  <!-- 投手先発
+  <h2>投手（先発）</h2>  -->
